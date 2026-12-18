@@ -31,16 +31,21 @@ fn print_response(input: &str, xray: bool, json_mode: bool) {
 
     if json_mode {
         println!(
-            "{{\"axis_code\":\"{}\",\"axis_name\":\"{}\",\"ring\":\"{}\",\"peak_q16\":[{},{}],\"return_q16\":[{},{}],\"gate\":\"{}\",\"just_hz\":{},\"fp_ops\":0,\"seed\":\"0x{:016x}\",\"utterance\":\"{}\"}}",
-            trace.axis.code(),
-            escape_json(trace.axis.name()),
+            "{{\"primary_axis\":\"{}\",\"primary_name\":\"{}\",\"secondary_axis\":\"{}\",\"sheaf_h1_tension\":{},\"ring\":\"{}\",\"peak_q16\":[{},{}],\"secondary_q16\":[{},{}],\"return_q16\":[{},{}],\"gate\":\"{}\",\"just_hz\":[{},{}],\"fp_ops\":0,\"seed\":\"0x{:016x}\",\"utterance\":\"{}\"}}",
+            trace.primary_axis.code(),
+            escape_json(trace.primary_axis.name()),
+            trace.secondary_axis.code(),
+            trace.sheaf_h1_tension,
             trace.ring.label(),
             trace.peak_pos.0,
             trace.peak_pos.1,
+            trace.secondary_pos.0,
+            trace.secondary_pos.1,
             trace.return_pos.0,
             trace.return_pos.1,
             gate,
-            trace.just_hz,
+            trace.primary_hz,
+            trace.secondary_hz,
             trace.seed,
             escape_json(reply)
         );
@@ -48,17 +53,21 @@ fn print_response(input: &str, xray: bool, json_mode: bool) {
     }
 
     if xray {
+        let h1_label = if trace.sheaf_h1_tension { "H1!=0" } else { "H1=0" };
         println!(
-            "[XRAY] axis={} ({}) | ring={} | peak_q16=({}, {}) | return=({}, {}) | gate={} | tone={}Hz | fp_ops=0 | seed=0x{:016x}",
-            trace.axis.code(),
-            trace.axis.name(),
+            "[XRAY] primary={} ({}) | secondary={} | sheaf={} | ring={} | peak_q16=({}, {}) | return=({}, {}) | gate={} | tone={}/{}Hz | fp_ops=0 | seed=0x{:016x}",
+            trace.primary_axis.code(),
+            trace.primary_axis.name(),
+            trace.secondary_axis.code(),
+            h1_label,
             trace.ring.label(),
             trace.peak_pos.0,
             trace.peak_pos.1,
             trace.return_pos.0,
             trace.return_pos.1,
             gate,
-            trace.just_hz,
+            trace.primary_hz,
+            trace.secondary_hz,
             trace.seed
         );
     }
@@ -66,11 +75,11 @@ fn print_response(input: &str, xray: bool, json_mode: bool) {
 }
 
 fn print_help() {
-    println!("sutra-abacus v0.1.0 — Deterministic Qualia-Zero Mock LLM (FP_OPS = 0)");
+    println!("sutra-abacus v0.2.0 — Deterministic Qualia-Zero Mock LLM (FP_OPS = 0)");
     println!("Usage: sutra-abacus [OPTIONS] [PROMPT...]");
     println!();
     println!("Options:");
-    println!("  -x, --xray     Display Q16.16 lattice coordinates, ring, and holonomy loop");
+    println!("  -x, --xray     Display Q16.16 lattice coordinates, sheaf H1 status, and holonomy loop");
     println!("  -j, --json     Output deterministic JSON trace snapshot");
     println!("  -h, --help     Print this help message");
 }
@@ -100,7 +109,7 @@ fn main() {
     }
 
     if !json_mode {
-        println!("sutra-abacus v0.1.0 (FP_OPS = 0 | Qualia-Zero)");
+        println!("sutra-abacus v0.2.0 (FP_OPS = 0 | Qualia-Zero | 9-Rasa Sheaf)");
         println!("Anchor: Śānta (0, 0). Enter an utterance (or 'exit' to quit).\n");
     }
 

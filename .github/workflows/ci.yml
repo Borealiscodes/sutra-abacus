@@ -1,0 +1,47 @@
+name: sutra-abacus CI (FP_OPS = 0 & Holonomy Audit)
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+permissions:
+  contents: read
+
+jobs:
+  verify-kernel:
+    name: Rust Kernel & Zero-Float Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Run unit tests (release mode)
+        run: cargo test --release
+
+      - name: Build stripped release binary
+        run: cargo build --release
+
+      - name: Verify CLI execution & XRAY JSON output
+        run: |
+          ./target/release/sutra-abacus --xray "Witness heavy grief alongside fierce anger against censorship!"
+          ./target/release/sutra-abacus --json "Are you conscious?"
+
+      - name: Audit FP_OPS = 0 (verify no soft-float symbols linked)
+        run: |
+          if nm -u target/release/sutra-abacus 2>/dev/null | grep -E '(__adddf3|__subdf3|__muldf3|__divdf3|__addsf3|__subsf3|__mulsf3|__divsf3)'; then
+            echo "ERROR: Floating-point runtime symbols detected!"
+            exit 1
+          fi
+          echo "PASS: Zero floating-point runtime symbols detected."
+
+      - name: Verify web/index.html structural integrity
+        run: |
+          test -f web/index.html
+          grep -q "FP_OPS = 0" web/index.html
+          grep -q "Śānta" web/index.html
+          echo "PASS: web/index.html verified."

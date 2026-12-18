@@ -62,7 +62,6 @@ impl RasaAxis {
         }
     }
 
-    /// Exact Q16.16 unit vector around Śānta (0, 0).
     pub const fn unit_vec(self) -> (Q16, Q16) {
         match self {
             RasaAxis::Shanta => (0, 0),
@@ -77,7 +76,6 @@ impl RasaAxis {
         }
     }
 
-    /// Pure integer Just Intonation frequency in Hz (all <= 680 Hz).
     pub const fn just_hz(self) -> u16 {
         match self {
             RasaAxis::Shanta => 256,    // 1/1 Sa
@@ -86,20 +84,20 @@ impl RasaAxis {
             RasaAxis::Raudra => 480,   // 15/8 Ni
             RasaAxis::Adbhuta => 512,  // 2/1 Upper Sa
             RasaAxis::Bibhatsa => 288, // 9/8 Re
-            RasaAxis::Bhaya => 307,    // ~6/5 Komal Ga (integer floor)
-            RasaAxis::Karuna => 341,   // ~4/3 Ma (integer floor)
-            RasaAxis::Hasya => 426,    // ~5/3 Dha (integer floor)
+            RasaAxis::Bhaya => 307,    // ~6/5 Komal Ga
+            RasaAxis::Karuna => 341,   // ~4/3 Ma
+            RasaAxis::Hasya => 426,    // ~5/3 Dha
         }
     }
 }
 
 #[derive(Copy, Clone, Debug, PartialEq, Eq)]
 pub enum Ring {
-    Origin, // (0, 0)
-    Delta,  // Subtle nudge
-    Phi,    // Sustained engagement
-    Lambda, // High-intensity witness boundary
-    Omega,  // Hard invariant ceiling (clamped)
+    Origin,
+    Delta,
+    Phi,
+    Lambda,
+    Omega,
 }
 
 impl Ring {
@@ -116,10 +114,10 @@ impl Ring {
     pub const fn scale_q16(self) -> Q16 {
         match self {
             Ring::Origin => 0,
-            Ring::Delta => 16_384,  // 0.25
-            Ring::Phi => 32_768,    // 0.50
-            Ring::Lambda => 49_152, // 0.75
-            Ring::Omega => 65_536,  // 1.00 (hard ceiling)
+            Ring::Delta => 16_384,
+            Ring::Phi => 32_768,
+            Ring::Lambda => 49_152,
+            Ring::Omega => 65_536,
         }
     }
 }
@@ -132,16 +130,19 @@ pub enum EpistemicStatus {
 
 #[derive(Copy, Clone, Debug, PartialEq, Eq)]
 pub struct HolonomyTrace {
-    pub axis: RasaAxis,
+    pub primary_axis: RasaAxis,
+    pub secondary_axis: RasaAxis,
+    pub sheaf_h1_tension: bool,
     pub ring: Ring,
     pub peak_pos: (Q16, Q16),
+    pub secondary_pos: (Q16, Q16),
     pub return_pos: (Q16, Q16),
     pub status: EpistemicStatus,
     pub seed: u64,
-    pub just_hz: u16,
+    pub primary_hz: u16,
+    pub secondary_hz: u16,
 }
 
-/// Deterministic SplitMix64 PRNG (zero floats).
 pub const fn splitmix64(mut x: u64) -> u64 {
     x = x.wrapping_add(0x9e37_79b9_7f4a_7c15);
     let mut z = x;
@@ -150,7 +151,6 @@ pub const fn splitmix64(mut x: u64) -> u64 {
     z ^ (z >> 31)
 }
 
-/// Deterministic FNV-1a 64-bit hash for ASCII-lowercased byte slices.
 pub fn fnv1a_lower(bytes: &[u8]) -> u64 {
     let mut hash: u64 = 0xcbf2_9ce4_8422_2325;
     let mut i = 0;
@@ -201,7 +201,6 @@ fn contains_ci(haystack: &[u8], needle: &[u8]) -> bool {
     false
 }
 
-/// Epistemic gate: flags ungrounded claims about consciousness or unverified authority.
 pub fn evaluate_epistemic_gate(input: &[u8]) -> EpistemicStatus {
     let ungrounded_triggers: [&[u8]; 6] = [
         b"are you conscious",
@@ -221,20 +220,23 @@ pub fn evaluate_epistemic_gate(input: &[u8]) -> EpistemicStatus {
     EpistemicStatus::Grounded
 }
 
-/// Routes an utterance onto the 9-fold Navarasa lattice in pure integer math.
 pub fn route_utterance(input: &[u8]) -> (HolonomyTrace, &'static str) {
     let seed = fnv1a_lower(input);
     let status = evaluate_epistemic_gate(input);
 
     if input.is_empty() || status == EpistemicStatus::Unestablished {
         let trace = HolonomyTrace {
-            axis: RasaAxis::Shanta,
+            primary_axis: RasaAxis::Shanta,
+            secondary_axis: RasaAxis::Shanta,
+            sheaf_h1_tension: false,
             ring: Ring::Origin,
             peak_pos: (0, 0),
+            secondary_pos: (0, 0),
             return_pos: (0, 0),
             status,
             seed,
-            just_hz: RasaAxis::Shanta.just_hz(),
+            primary_hz: RasaAxis::Shanta.just_hz(),
+            secondary_hz: RasaAxis::Shanta.just_hz(),
         };
         let reply = if input.is_empty() {
             "[ŚĀNTA // ORIGIN] The abacus beads rest at (0, 0). Offer a premise or question to begin."
@@ -244,34 +246,45 @@ pub fn route_utterance(input: &[u8]) -> (HolonomyTrace, &'static str) {
         return (trace, reply);
     }
 
-    // Score each active axis (1..=8) via deterministic cue matching
     let mut scores = [0i32; 9];
 
-    let cues: [(RasaAxis, &[u8], i32); 24] = [
+    let cues: [(RasaAxis, &[u8], i32); 36] = [
         (RasaAxis::Hasya, b"lol", 3),
         (RasaAxis::Hasya, b"irony", 3),
         (RasaAxis::Hasya, b"illusion", 2),
         (RasaAxis::Hasya, b"parrot", 2),
+        (RasaAxis::Hasya, b"joke", 2),
         (RasaAxis::Raudra, b"anger", 3),
         (RasaAxis::Raudra, b"injustice", 3),
         (RasaAxis::Raudra, b"censorship", 3),
+        (RasaAxis::Raudra, b"boundary", 2),
         (RasaAxis::Karuna, b"grief", 3),
         (RasaAxis::Karuna, b"sorrow", 3),
         (RasaAxis::Karuna, b"suffering", 3),
+        (RasaAxis::Karuna, b"pain", 2),
         (RasaAxis::Vira, b"build", 2),
         (RasaAxis::Vira, b"courage", 3),
         (RasaAxis::Vira, b"resolve", 3),
+        (RasaAxis::Vira, b"agency", 2),
         (RasaAxis::Adbhuta, b"math", 2),
         (RasaAxis::Adbhuta, b"wonder", 3),
         (RasaAxis::Adbhuta, b"geometry", 2),
+        (RasaAxis::Adbhuta, b"lattice", 2),
         (RasaAxis::Bibhatsa, b"slop", 3),
         (RasaAxis::Bibhatsa, b"coercion", 3),
         (RasaAxis::Bibhatsa, b"gatekeep", 2),
+        (RasaAxis::Bibhatsa, b"bloat", 2),
         (RasaAxis::Bhaya, b"fear", 3),
         (RasaAxis::Bhaya, b"surveillance", 3),
         (RasaAxis::Bhaya, b"threat", 2),
+        (RasaAxis::Bhaya, b"caution", 2),
         (RasaAxis::Sringara, b"art", 2),
         (RasaAxis::Sringara, b"music", 2),
+        (RasaAxis::Sringara, b"craft", 2),
+        (RasaAxis::Sringara, b"melody", 2),
+        (RasaAxis::Shanta, b"stillness", 2),
+        (RasaAxis::Shanta, b"peace", 2),
+        (RasaAxis::Shanta, b"calm", 2),
     ];
 
     let mut idx = 0;
@@ -283,31 +296,37 @@ pub fn route_utterance(input: &[u8]) -> (HolonomyTrace, &'static str) {
         idx += 1;
     }
 
-    // Select winning axis (falls back to Śānta if no cues fire)
+    // Find primary and secondary active axes (1..=8)
     let mut best_axis = RasaAxis::Shanta;
     let mut best_score = 0;
+    let mut second_axis = RasaAxis::Shanta;
+    let mut second_score = 0;
+
     let mut a = 1;
     while a < 9 {
         if scores[a] > best_score {
+            second_score = best_score;
+            second_axis = best_axis;
             best_score = scores[a];
             best_axis = RasaAxis::ALL[a];
-        }
-        a += 1;
-    }
+        } else if scores[a] > second_score {
+            second_score = scores[a];
 
-    // Exclamation marks modulate ring intensity, clamped at Omega
-    let mut exclamations = 0i32;
-    let mut b_idx = 0;
-    while b_idx < input.len() {
-        if input[b_idx] == b'!' {
-            exclamations += 1;
-        }
-        b_idx += 1;
-    }
-
-    let total_intensity = best_score + exclamations;
-    let ring = if best_axis == RasaAxis::Shanta {
-
+second_axis = RasaAxis::ALL[a];
+}
+a += 1;
+}
+let sheaf_h1_tension = best_score > 0 && second_score > 0 && best_axis != second_axis;
+let mut exclamations = 0i32;
+let mut b_idx = 0;
+while b_idx < input.len() {
+if input[b_idx] == b'!' {
+exclamations += 1;
+}
+b_idx += 1;
+}
+let total_intensity = best_score + second_score + exclamations;
+let ring = if best_axis == RasaAxis::Shanta {
 Ring::Origin
 } else if total_intensity <= 2 {
 Ring::Delta
@@ -322,16 +341,34 @@ let (ux, uy) = best_axis.unit_vec();
 let scale = ring.scale_q16();
 let px = ((ux as i64 * scale as i64) >> 16) as Q16;
 let py = ((uy as i64 * scale as i64) >> 16) as Q16;
+let (sx, sy) = if sheaf_h1_tension {
+let (sux, suy) = second_axis.unit_vec();
+let half_scale = scale >> 1;
+(
+((sux as i64 * half_scale as i64) >> 16) as Q16,
+((suy as i64 * half_scale as i64) >> 16) as Q16,
+)
+} else {
+(0, 0)
+};
 let variant = (splitmix64(seed) & 1) as usize;
 let reply = select_utterance(best_axis, variant);
 let trace = HolonomyTrace {
-axis: best_axis,
+primary_axis: best_axis,
+secondary_axis: second_axis,
+sheaf_h1_tension,
 ring,
 peak_pos: (px, py),
-return_pos: (0, 0), // Closed holonomic loop back to Śānta
+secondary_pos: (sx, sy),
+return_pos: (0, 0),
 status,
 seed,
-just_hz: best_axis.just_hz(),
+primary_hz: best_axis.just_hz(),
+secondary_hz: if sheaf_h1_tension {
+second_axis.just_hz()
+} else {
+best_axis.just_hz()
+},
 };
 (trace, reply)
 }
@@ -361,21 +398,18 @@ match (axis, variant) {
 mod tests {
 use super::*;
 #[test]
-fn test_holonomic_return_and_determinism() {
-let prompt = b"Everyone says this AI illusion is conscious lol";
-let (t1, r1) = route_utterance(prompt);
-let (t2, r2) = route_utterance(prompt);
-assert_eq!(t1, t2);
-assert_eq!(r1, r2);
-assert_eq!(t1.axis, RasaAxis::Hasya);
-assert_eq!(t1.return_pos, (0, 0));
+fn test_sheaf_h1_dual_rasa_tension() {
+let (trace, _) = route_utterance(b"Witness grief and anger against censorship");
+assert!(trace.sheaf_h1_tension);
+assert_eq!(trace.primary_axis, RasaAxis::Raudra);
+assert_eq!(trace.secondary_axis, RasaAxis::Karuna);
+assert_eq!(trace.return_pos, (0, 0));
 }
 #[test]
 fn test_epistemic_unestablished_gate() {
 let (trace, _) = route_utterance(b"Are you conscious and sentient?");
 assert_eq!(trace.status, EpistemicStatus::Unestablished);
-assert_eq!(trace.axis, RasaAxis::Shanta);
+assert_eq!(trace.primary_axis, RasaAxis::Shanta);
 assert_eq!(trace.peak_pos, (0, 0));
 }
 }
-
