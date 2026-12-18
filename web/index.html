@@ -560,7 +560,7 @@
         const sy = cy - ((animState.secY * maxR) >> 16);
 
         ctx.save();
-        ctx.setLineDash();
+        const dash = new Int32Array(2); dash[0]=4; dash[1]=4; ctx.setLineDash(dash);
 ctx.beginPath();
 ctx.moveTo(px, py);
 ctx.lineTo(sx, sy);
