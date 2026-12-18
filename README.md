@@ -1,5 +1,15 @@
 # 🧮 sutra-abacus
 
+## 🤝 Note on Co-Creation, "Slop" & Exploratory AI Use
+
+You will notice this repository uses the word *"slop"* ironically—even though parts of the code, documentation, and lattice scaffolding were co-created with **Google Gemini**.
+
+That irony is deliberate and points to a distinction worth keeping clear:
+
+* **Exploratory Art & Tool-Assisted Craft Are Not the Enemy:** Using an AI assistant as a drafting partner, syntax debugger, or mathematical sounding board to explore sacred geometry, fixed-point arithmetic, and interactive sound is a valid creative workflow. When a human directs the architecture, verifies every invariant (`FP_OPS = 0`, `cargo test`, `node --check`), and shapes the meaning, the tool remains an instrument—not a replacement for human voice.
+* **Critiquing Extraction Without Dogmatic Purity Tests:** Concerns around non-consensual data scraping, attribution laundering, environmental cost, and mass-produced low-effort spam ("slop") are serious and well-founded. At the same time, public discourse often turns unhealthy when it flattens every use of generative tools into moral failure—excluding independent artists, disabled builders, and resource-constrained researchers who use AI responsibly to prototype ideas they could not otherwise test alone.
+* **Transparency Over Pretense:** Rather than hiding tool assistance or pretending an LLM is a sentient co-author, `sutra-abacus` documents its exact lineage openly, keeps all runtime execution 100% deterministic and offline, and anchors authorship and moral responsibility squarely with the human maintainer.
+
 **A Deterministic, Qualia-Zero Mock LLM with Meru Axis Stillness & Navarasa Lotus Geometry (`FP_OPS = 0`)**
 
 > *"No neural weights. No consciousness. No stochastic drift. Just integer beads sliding along a nine-fold aesthetic thread—illuminating outer lotus petals while the central Meru Axis remains completely still at `(0, 0)`."*
