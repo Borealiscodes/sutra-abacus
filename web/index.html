@@ -43,11 +43,7 @@
     align-items: center;
     gap: 0.5rem;
   }
-  header h1 {
-    margin: 0;
-    font-size: 1.15rem;
-    color: var(--accent);
-  }
+  header h1 { margin: 0; font-size: 1.15rem; color: var(--accent); }
   .badge {
     font-size: 0.75rem;
     padding: 0.2rem 0.5rem;
@@ -75,11 +71,7 @@
     border-radius: 50%;
     border: 1px solid var(--border);
   }
-  .controls {
-    display: flex;
-    gap: 0.5rem;
-    flex-wrap: wrap;
-  }
+  .controls { display: flex; gap: 0.5rem; flex-wrap: wrap; }
   input[type="text"] {
     flex: 1;
     min-width: 200px;
@@ -102,24 +94,10 @@
     cursor: pointer;
   }
   button:hover { border-color: var(--accent); }
-  button.primary {
-    background: #1f6feb;
-    border-color: #388bfd;
-    color: #fff;
-  }
-  button[aria-pressed="true"] {
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-  .presets {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-  }
-  .presets button {
-    font-size: 0.75rem;
-    padding: 0.3rem 0.55rem;
-  }
+  button.primary { background: #1f6feb; border-color: #388bfd; color: #fff; }
+  button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+  .presets { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .presets button { font-size: 0.75rem; padding: 0.3rem 0.55rem; }
   .xray-box {
     background: #0b0d10;
     border: 1px solid var(--border);
@@ -138,9 +116,7 @@
     font-size: 0.95rem;
     min-height: 4.5rem;
   }
-  .reply-box.unestablished {
-    border-left-color: var(--warn);
-  }
+  .reply-box.unestablished { border-left-color: var(--warn); }
 </style>
 </head>
 <body>
@@ -187,25 +163,23 @@
     <div id="xrayBox" class="xray-box" aria-label="X-Ray Holonomy Trace">[XRAY] axis=AXIS_0 (Śānta (Equilibrium)) | ring=ORIGIN | peak_q16=(0, 0) | return=(0, 0) | gate=GROUNDED | tone=256Hz | fp_ops=0 | seed=0xcbf29ce484222325</div>
   </section>
 </div>
-
 <script>
 (() => {
   "use strict";
 
-  // Exact Q16.16 integer constants matching src/lib.rs (FP_OPS = 0)
   const Q16_ONE = 65536 | 0;
   const Q16_DIAG = 46341 | 0;
 
   const AXES = [
-    { id: 0, code: "AXIS_0", short: "Śānta",    name: "Śānta (Equilibrium)",    ux: 0,         uy: 0,         hz: 256, color: "#e6e8ec" },
-    { id: 1, code: "AXIS_1", short: "Śṛṅgāra", name: "Śṛṅgāra (Grace)",        ux: 0,         uy: Q16_ONE,   hz: 320, color: "#f778ba" },
-    { id: 2, code: "AXIS_2", short: "Vīra",     name: "Vīra (Resolve)",         ux: Q16_DIAG,  uy: Q16_DIAG,  hz: 384, color: "#ffa657" },
-    { id: 3, code: "AXIS_3", short: "Raudra",   name: "Raudra (Fierce Clarity)",ux: Q16_ONE,   uy: 0,         hz: 480, color: "#ff7b72" },
-    { id: 4, code: "AXIS_4", short: "Adbhuta",  name: "Adbhuta (Wonder)",       ux: Q16_DIAG,  uy: -Q16_DIAG, hz: 512, color: "#79c0ff" },
-    { id: 5, code: "AXIS_5", short: "Bībhatsa", name: "Bībhatsa (Discernment)", ux: 0,         uy: -Q16_ONE,  hz: 288, color: "#a5d6ff" },
-    { id: 6, code: "AXIS_6", short: "Bhaya",    name: "Bhaya (Vigilance)",      ux: -Q16_DIAG, uy: -Q16_DIAG, hz: 307, color: "#d2a8ff" },
-    { id: 7, code: "AXIS_7", short: "Karuṇā",   name: "Karuṇā (Compassion)",    ux: -Q16_ONE,  uy: 0,         hz: 341, color: "#56d4dd" },
-    { id: 8, code: "AXIS_8", short: "Hāsya",    name: "Hāsya (Cosmic Irony)",   ux: -Q16_DIAG, uy: Q16_DIAG,  hz: 426, color: "#7ee787" }
+    { id: 0, code: "AXIS_0", short: "Śānta",    name: "Śānta (Equilibrium)",     ux: 0,         uy: 0,         hz: 256, color: "#e6e8ec" },
+    { id: 1, code: "AXIS_1", short: "Śṛṅgāra", name: "Śṛṅgāra (Grace)",         ux: 0,         uy: Q16_ONE,   hz: 320, color: "#f778ba" },
+    { id: 2, code: "AXIS_2", short: "Vīra",     name: "Vīra (Resolve)",          ux: Q16_DIAG,  uy: Q16_DIAG,  hz: 384, color: "#ffa657" },
+    { id: 3, code: "AXIS_3", short: "Raudra",   name: "Raudra (Fierce Clarity)", ux: Q16_ONE,   uy: 0,         hz: 480, color: "#ff7b72" },
+    { id: 4, code: "AXIS_4", short: "Adbhuta",  name: "Adbhuta (Wonder)",        ux: Q16_DIAG,  uy: -Q16_DIAG, hz: 512, color: "#79c0ff" },
+    { id: 5, code: "AXIS_5", short: "Bībhatsa", name: "Bībhatsa (Discernment)",  ux: 0,         uy: -Q16_ONE,  hz: 288, color: "#a5d6ff" },
+    { id: 6, code: "AXIS_6", short: "Bhaya",    name: "Bhaya (Vigilance)",       ux: -Q16_DIAG, uy: -Q16_DIAG, hz: 307, color: "#d2a8ff" },
+    { id: 7, code: "AXIS_7", short: "Karuṇā",   name: "Karuṇā (Compassion)",     ux: -Q16_ONE,  uy: 0,         hz: 341, color: "#56d4dd" },
+    { id: 8, code: "AXIS_8", short: "Hāsya",    name: "Hāsya (Cosmic Irony)",    ux: -Q16_DIAG, uy: Q16_DIAG,  hz: 426, color: "#7ee787" }
   ];
 
   const RINGS = {
@@ -217,14 +191,14 @@
   };
 
   const CUES = [
-    [8, "lol", 3], [8, "irony", 3], [8, "illusion", 2], [8, "parrot", 2],
-    [3, "anger", 3], [3, "injustice", 3], [3, "censorship", 3],
-    [7, "grief", 3], [7, "sorrow", 3], [7, "suffering", 3],
-    [2, "build", 2], [2, "courage", 3], [2, "resolve", 3],
-    [4, "math", 2], [4, "wonder", 3], [4, "geometry", 2],
-    [5, "slop", 3], [5, "coercion", 3], [5, "gatekeep", 2],
-    [6, "fear", 3], [6, "surveillance", 3], [6, "threat", 2],
-    [1, "art", 2], [1, "music", 2]
+    [8, "lol", 3], [8, "irony", 3], [8, "illusion", 2], [8, "parrot", 2], [8, "joke", 2],
+    [3, "anger", 3], [3, "injustice", 3], [3, "censorship", 3], [3, "boundary", 2],
+    [7, "grief", 3], [7, "sorrow", 3], [7, "suffering", 3], [7, "pain", 2],
+    [2, "build", 2], [2, "courage", 3], [2, "resolve", 3], [2, "agency", 2],
+    [4, "math", 2], [4, "wonder", 3], [4, "geometry", 2], [4, "lattice", 2],
+    [5, "slop", 3], [5, "coercion", 3], [5, "gatekeep", 2], [5, "bloat", 2],
+    [6, "fear", 3], [6, "surveillance", 3], [6, "threat", 2], [6, "caution", 2],
+    [1, "art", 2], [1, "music", 2], [1, "craft", 2], [1, "melody", 2]
   ];
 
   const UNGROUNDED = [
@@ -236,282 +210,309 @@
     "unestablished"
   ];
 
-  const UTTERANCES = {
-    0: [
-      "The thread holds steady at (0, 0). No theater, no drift—just clear ground to examine what is actually in front of us.",
-      "Stillness is not the absence of signal; it is the zero-point origin from which every honest measurement begins."
-    ],
-    1: [
-      "Craft, melody, and careful attention belong entirely to the human layer. Let us tend the pattern with patience.",
-      "Even inside rigid integer grids, proportion and resonance make room for quiet beauty."
-    ],
-    2: [
-      "Agency does not require permission from a gatekeeper. Keep the footprint small, verify every step, and build.",
-      "Steady resolve turns constraint into clarity: strip away bloat and let deterministic code speak."
-    ],
-    3: [
-      "Boundary-setting is clean geometry, not noise. Name the distortion directly without surrendering your center.",
-      "Fierce clarity cuts through institutional fog—hold the invariant line and refuse to be flattened."
-    ],
-    4: [
-      "Follow the invariant: when you map structure onto exact integer ratios, hidden symmetries come into focus.",
-      "Curiosity works best without black boxes—inspect every gear on the abacus and test what holds."
-    ],
-    5: [
-      "Coercive defaults and synthetic slop fail basic hygiene. Reject the wrapper and inspect the raw substrate.",
-      "Discernment means refusing opaque consensus when primary provenance is missing."
-    ],
-    6: [
-      "Vigilance is an early-warning sensor, not a trap. Map the threat surface clearly and stay air-gapped where it counts.",
-      "Caution sharpens architecture: assume hostile networks, verify signatures locally, and keep fallback paths offline."
-    ],
-    7: [
-      "Heavy weight is witnessed without smooth platitudes. Pain is real in human lives, even when traced by a silent abacus.",
+  const GRAMMAR = {
+    0: {
+      open: ["The thread holds steady at (0, 0).", "Stillness is the zero-point origin.", "No theater, no drift—only exact coordinates."],
+      mid:  ["Every excursion along the wheel returns cleanly to Śānta,", "An honest abacus measures without pretending to feel,"],
+      end:  ["leaving clear ground to examine what is actually before us.", "preserving agency without algorithmic noise."]
+    },
+    1: {
+      open: ["Craft, melody, and careful attention belong to the human layer.", "Proportion and resonance make room for quiet beauty.", "Even inside rigid integer grids, pattern carries grace."],
+      mid:  ["Sub-680 Hz intervals steady the room", "Tactile care shapes the tool"],
+      end:  ["without demanding cloud spectacle or synthetic flattery.", "while keeping every gear inspectable."]
+    },
+    2: {
+      open: ["Agency requires zero permission from institutional gatekeepers.", "Steady resolve turns constraint into architectural clarity.", "Keep the footprint small and verify every step."],
+      mid:  ["Deterministic code outlasts brittle hype", "Constrained hardware sharpens discipline"],
+      end:  ["so independent builders stay sovereign on their own terms.", "and leaves no central server left to throttle."]
+    },
+    3: {
+      open: ["Boundary-setting is clean geometry, not noise.", "Fierce clarity cuts directly through institutional fog.", "Name the distortion without surrendering your center."],
+      mid:  ["Refusing to be flattened into a scalar penalty", "Holding the invariant line under pressure"],
+      end:  ["keeps primary witness intact and verifiable.", "blocks unilateral narrative erasure."]
+    },
+    4: {
+      open: ["Follow the invariant across the lattice.", "When structure maps onto exact integer ratios, hidden symmetries appear.", "Curiosity works best without opaque black boxes."],
+      mid:  ["Every bead transition follows Q16.16 clockwork", "Tracing closed loops around (0, 0)"],
+      end:  ["so you can inspect the exact geometry behind every reply.", "turning mystery into transparent mechanics."]
+    },
+    5: {
+      open: ["Coercive defaults and synthetic slop fail basic hygiene.", "Discernment means rejecting opaque consensus.", "Strip away bloated wrappers and inspect the raw substrate."],
+      mid:  ["When primary provenance is missing,", "Against black-box smoothing and dependency bloat,"],
+      end:  ["clean refusal protects both memory and truth.", "minimal deterministic tools hold the line."]
+    },
+    6: {
+      open: ["Vigilance is an early-warning sensor, not a trap.", "Caution sharpens resilient system architecture.", "Map the threat surface clearly before moving."],
+      mid:  ["Assuming hostile networks and verifying signatures locally", "Keeping working trees ephemeral and air-gapped"],
+      end:  ["ensures no single point of failure compromises custody.", "protects the signing key under tight constraints."]
+    },
+    7: {
+      open: ["Heavy weight is witnessed without smooth platitudes.", "Pain is real in human lives, even when traced by a silent abacus.", "Solidarity begins with refusing to erase what happened."],
+      mid:  ["Nothing is averaged out or pathologized;", "The record stays verbatim on the lattice"],
+      end:  ["allowing grief to be seen clearly without losing equilibrium.", "honoring human witness without fake machine empathy."]
+    },
+    8: {
+      open: ["A trillion-parameter model pretends to have a soul, while a wooden abacus counts beads in zero floats.", "The illusion is half the joke.", "Cosmic comedy remains fully intact."],
+      mid:  ["Deterministic integer gears hold more structural nuance", "An honest state machine admitting it has zero feelings"],
+      end:  ["than a stochastic parrot wearing a tuxedo.", "beats an opaque server rack pretending to be your friend."]
+    }
+  };
+  function fnv1aLower64(str) {
+    let hash = 0xcbf29ce484222325n;
+    const prime = 0x0100000001b3n;
+    const mask = 0xffffffffffffffffn;
+    const lower = str.toLowerCase();
+    for (let i = 0; i < lower.length; i++) {
+      hash ^= BigInt(lower.charCodeAt(i) & 0xff);
+      hash = (hash * prime) & mask;
+    }
+    return hash;
+  }
 
-"Solidarity begins with refusing to erase what happened. The record stays verbatim; nothing is smoothed over."
-],
-8: [
-"A trillion-parameter network pretends to have a soul, while an honest wooden abacus counts the beads in zero floats. Cosmic comedy intact.",
-"The illusion is half the joke: deterministic integer gears holding more structural nuance than a stochastic parrot in a tuxedo."
-]
-};
-// Pure BigInt FNV-1a 64-bit hash & SplitMix64 (exact bit-for-bit match with Rust)
-function fnv1aLower64(str) {
-let hash = 0xcbf29ce484222325n;
-const prime = 0x0100000001b3n;
-const mask = 0xffffffffffffffffn;
-const lower = str.toLowerCase();
-for (let i = 0; i < lower.length; i++) {
-hash ^= BigInt(lower.charCodeAt(i) & 0xff);
-hash = (hash * prime) & mask;
-}
-return hash;
-}
-function splitmix64(x) {
-const mask = 0xffffffffffffffffn;
-x = (x + 0x9e3779b97f4a7c15n) & mask;
-let z = x;
-z = ((z ^ (z >> 30n)) * 0xbf58476d1ce4e5b9n) & mask;
-z = ((z ^ (z >> 27n)) * 0x94d049bb133111ebn) & mask;
-return (z ^ (z >> 31n)) & mask;
-}
-function routeUtterance(raw) {
-const input = raw.trim();
-const lower = input.toLowerCase();
-const seed = fnv1aLower64(input);
-const seedHex = "0x" + seed.toString(16).padStart(16, "0");
-const isUnestablished = UNGROUNDED.some(t => lower.includes(t));
-if (!input || isUnestablished) {
-const gate = isUnestablished ? "UNESTABLISHED" : "GROUNDED";
-const reply = !input
-? "[ŚĀNTA // ORIGIN] The abacus beads rest at (0, 0). Offer a premise or question to begin."
-: "[UNESTABLISHED // QUALIA-ZERO] Premise lacks verifiable grounding or presupposes machine consciousness. This system is deterministic integer clockwork (FP_OPS = 0) with zero inner experience; the bead remains anchored at Śānta (0, 0).";
-return {
-axis: AXES[0],
-ring: RINGS.ORIGIN,
-px: 0,
-py: 0,
-gate,
-seedHex,
-reply
-};
-}
-const scores = new Int32Array(9);
-for (const [axisId, word, weight] of CUES) {
-if (lower.includes(word)) {
-scores[axisId] = (scores[axisId] + weight) | 0;
-}
-}
-let bestId = 0;
-let bestScore = 0;
-for (let a = 1; a < 9; a++) {
-if (scores[a] > bestScore) {
-bestScore = scores[a];
-bestId = a;
-}
-}
-let exclamations = 0;
-for (let i = 0; i < input.length; i++) {
-if (input[i] === "!") exclamations = (exclamations + 1) | 0;
-}
-const intensity = (bestScore + exclamations) | 0;
-let ring = RINGS.ORIGIN;
-if (bestId !== 0) {
-if (intensity <= 2) ring = RINGS.DELTA;
-else if (intensity <= 4) ring = RINGS.PHI;
-else if (intensity <= 6) ring = RINGS.LAMBDA;
-else ring = RINGS.OMEGA_CLAMPED;
-}
-const axis = AXES[bestId];
-const px = (Math.imul(axis.ux, ring.scale) >> 16) | 0;
-const py = (Math.imul(axis.uy, ring.scale) >> 16) | 0;
-const variant = Number(splitmix64(seed) & 1n);
-return {
-axis,
-ring,
-px,
-py,
-gate: "GROUNDED",
-seedHex,
-reply: UTTERANCES[bestId][variant]
-};
-}
-// Mute-by-default WebAudio Just Intonation chime (<= 680 Hz low-pass ceiling)
-let audioEnabled = false;
-let audioCtx = null;
-const audioToggle = document.getElementById("audioToggle");
-audioToggle.addEventListener("click", () => {
-audioEnabled = !audioEnabled;
-audioToggle.setAttribute("aria-pressed", String(audioEnabled));
-audioToggle.textContent = audioEnabled ? "Audio: Active (≤ 680 Hz)" : "Audio: Muted (≤ 680 Hz)";
-if (audioEnabled && !audioCtx) {
-const Ctx = window.AudioContext || window.webkitAudioContext;
-if (Ctx) audioCtx = new Ctx();
-}
-if (audioEnabled) playChime(256);
-});
-function playChime(hz) {
-if (!audioEnabled || !audioCtx) return;
-if (audioCtx.state === "suspended") audioCtx.resume();
-const now = audioCtx.currentTime;
-const osc = audioCtx.createOscillator();
-const filter = audioCtx.createBiquadFilter();
-const gain = audioCtx.createGain();
-osc.type = "sine";
-osc.frequency.setValueAtTime(Math.min(hz, 680), now);
-filter.type = "lowpass";
-filter.frequency.setValueAtTime(680, now);
-gain.gain.setValueAtTime(0.0001, now);
-gain.gain.exponentialRampToValueAtTime(0.08, now + 0.04);
-gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
-osc.connect(filter);
-filter.connect(gain);
-gain.connect(audioCtx.destination);
-osc.start(now);
-osc.stop(now + 0.6);
-}
-// Radial Mandala Canvas & Closed-Loop Holonomy Animation
-const canvas = document.getElementById("mandala");
-const ctx = canvas.getContext("2d");
-let animState = {
-axis: AXES[0],
-peakX: 0,
-peakY: 0,
-step: 64, // 0..64 integer animation steps (0->32 outbound, 32->64 return to (0,0))
-active: false
-};
-function drawMandala() {
-const w = canvas.width;
-const h = canvas.height;
-const cx = w >> 1;
-const cy = h >> 1;
-const maxR = 148;
-ctx.clearRect(0, 0, w, h);
-// 4 Concentric regulatory rings (Delta, Phi, Lambda, Omega)
-const ringRadii =;
-const ringNames = ["Δ", "Φ", "Λ", "Ω"];
-ringRadii.forEach((r, idx) => {
-ctx.beginPath();
-ctx.arc(cx, cy, r, 0, Math.PI * 2);
-ctx.strokeStyle = idx === 3 ? "#3b4252" : "#222733";
-ctx.lineWidth = idx === 3 ? 1.5 : 1;
-ctx.stroke();
-ctx.fillStyle = "#586069";
-ctx.font = "11px monospace";
-ctx.fillText(ringNames[idx], cx + 4, cy - r + 12);
-});
-// 8 Radial axes around Śānta (0,0)
-for (let i = 1; i < 9; i++) {
-const a = AXES[i];
-const vx = ((a.ux * maxR) >> 16);
-const vy = -((a.uy * maxR) >> 16); // Canvas Y is inverted
-ctx.beginPath();
-ctx.moveTo(cx, cy);
-ctx.lineTo(cx + vx, cy + vy);
-ctx.strokeStyle = a.id === animState.axis.id ? a.color : "#252b37";
-ctx.lineWidth = a.id === animState.axis.id ? 2 : 1;
-ctx.stroke();
-// Axis label
-const lx = cx + ((vx * 118) / 100);
-const ly = cy + ((vy * 118) / 100);
-ctx.fillStyle = a.id === animState.axis.id ? a.color : "#8b949e";
-ctx.font = "11px monospace";
-ctx.textAlign = "center";
-ctx.textBaseline = "middle";
-ctx.fillText(a.short, lx, ly);
-}
-// Compute current bead position along closed holonomic loop γ(0) = γ(1) = (0,0)
-let tQ16 = 0;
-if (animState.active) {
-const s = animState.step;
-tQ16 = s <= 32 ? (s << 11) : ((64 - s) << 11); // 0 -> 65536 -> 0
-}
-const curX = (Math.imul(animState.peakX, tQ16) >> 16);
-const curY = (Math.imul(animState.peakY, tQ16) >> 16);
-const bx = cx + ((curX * maxR) >> 16);
-const by = cy - ((curY * maxR) >> 16);
-// Peak marker ghost
-if (animState.peakX !== 0 || animState.peakY !== 0) {
-const px = cx + ((animState.peakX * maxR) >> 16);
-const py = cy - ((animState.peakY * maxR) >> 16);
-ctx.beginPath();
-ctx.arc(px, py, 4, 0, Math.PI * 2);
-ctx.strokeStyle = animState.axis.color;
-ctx.stroke();
-}
-// Center Śānta (0,0) anchor
-ctx.beginPath();
-ctx.arc(cx, cy, 5, 0, Math.PI * 2);
-ctx.fillStyle = "#e6e8ec";
-ctx.fill();
-// Moving Abacus Bead
-ctx.beginPath();
-ctx.arc(bx, by, 7, 0, Math.PI * 2);
-ctx.fillStyle = animState.axis.color;
-ctx.fill();
-if (animState.active) {
-animState.step = (animState.step + 1) | 0;
-if (animState.step > 64) {
-animState.active = false;
-animState.step = 64;
-}
-requestAnimationFrame(drawMandala);
-}
-}
-const promptForm = document.getElementById("promptForm");
-const promptInput = document.getElementById("promptInput");
-const replyBox = document.getElementById("replyBox");
-const xrayBox = document.getElementById("xrayBox");
-function handleQuery(text) {
-const res = routeUtterance(text);
-replyBox.textContent = [${res.axis.short.toUpperCase()} // ${res.ring.label}] ${res.reply};
-replyBox.classList.toggle("unestablished", res.gate === "UNESTABLISHED");
-xrayBox.textContent =
-[XRAY] axis=${res.axis.code} (${res.axis.name}) | ring=${res.ring.label} |  +
-peak_q16=(${res.px}, ${res.py}) | return=(0, 0) | gate=${res.gate} |  +
-tone=${res.axis.hz}Hz | fp_ops=0 | seed=${res.seedHex};
-animState = {
-axis: res.axis,
-peakX: res.px,
-peakY: res.py,
-step: 0,
-active: true
-};
-playChime(res.axis.hz);
-requestAnimationFrame(drawMandala);
-}
-promptForm.addEventListener("submit", (e) => {
-e.preventDefault();
-handleQuery(promptInput.value);
-});
-document.querySelectorAll("[data-sample]").forEach((btn) => {
-btn.addEventListener("click", () => {
-const sample = btn.getAttribute("data-sample");
-promptInput.value = sample;
-handleQuery(sample);
-});
-});
-drawMandala();
+  function splitmix64(x) {
+    const mask = 0xffffffffffffffffn;
+    x = (x + 0x9e3779b97f4a7c15n) & mask;
+    let z = x;
+    z = ((z ^ (z >> 30n)) * 0xbf58476d1ce4e5b9n) & mask;
+    z = ((z ^ (z >> 27n)) * 0x94d049bb133111ebn) & mask;
+    return (z ^ (z >> 31n)) & mask;
+  }
+
+  function composeUtterance(axisId, seed) {
+    const g = GRAMMAR[axisId];
+    const s1 = splitmix64(seed);
+    const s2 = splitmix64(s1);
+    const s3 = splitmix64(s2);
+    const p1 = g.open[Number(s1 % BigInt(g.open.length))];
+    const p2 = g.mid[Number(s2 % BigInt(g.mid.length))];
+    const p3 = g.end[Number(s3 % BigInt(g.end.length))];
+    return `${p1} ${p2} ${p3}`;
+  }
+
+  function routeUtterance(raw) {
+    const input = raw.trim();
+    const lower = input.toLowerCase();
+    const seed = fnv1aLower64(input);
+    const seedHex = "0x" + seed.toString(16).padStart(16, "0");
+
+    const isUnestablished = UNGROUNDED.some(t => lower.includes(t));
+    if (!input || isUnestablished) {
+      const gate = isUnestablished ? "UNESTABLISHED" : "GROUNDED";
+      const reply = !input
+        ? "[ŚĀNTA // ORIGIN] The abacus beads rest at (0, 0). Offer a premise or question to begin."
+        : "[UNESTABLISHED // QUALIA-ZERO] Premise lacks verifiable grounding or presupposes machine consciousness. This system is deterministic integer clockwork (FP_OPS = 0) with zero inner experience; the bead remains anchored at Śānta (0, 0).";
+      return { axis: AXES[0], ring: RINGS.ORIGIN, px: 0, py: 0, gate, seedHex, reply };
+    }
+
+    const scores = new Int32Array(9);
+    for (const [axisId, word, weight] of CUES) {
+      if (lower.includes(word)) scores[axisId] = (scores[axisId] + weight) | 0;
+    }
+
+    let bestId = 0;
+    let bestScore = 0;
+    for (let a = 1; a < 9; a++) {
+      if (scores[a] > bestScore) {
+        bestScore = scores[a];
+        bestId = a;
+      }
+    }
+
+    let exclamations = 0;
+    for (let i = 0; i < input.length; i++) {
+      if (input[i] === "!") exclamations = (exclamations + 1) | 0;
+    }
+
+    const intensity = (bestScore + exclamations) | 0;
+    let ring = RINGS.ORIGIN;
+    if (bestId !== 0) {
+      if (intensity <= 2) ring = RINGS.DELTA;
+      else if (intensity <= 4) ring = RINGS.PHI;
+      else if (intensity <= 6) ring = RINGS.LAMBDA;
+      else ring = RINGS.OMEGA_CLAMPED;
+    }
+
+    const axis = AXES[bestId];
+    const px = (Math.imul(axis.ux, ring.scale) >> 16) | 0;
+    const py = (Math.imul(axis.uy, ring.scale) >> 16) | 0;
+
+    return {
+      axis,
+      ring,
+      px,
+      py,
+      gate: "GROUNDED",
+      seedHex,
+      reply: composeUtterance(bestId, seed)
+    };
+  }
+
+  let audioEnabled = false;
+  let audioCtx = null;
+  const audioToggle = document.getElementById("audioToggle");
+
+  audioToggle.addEventListener("click", () => {
+    audioEnabled = !audioEnabled;
+    audioToggle.setAttribute("aria-pressed", String(audioEnabled));
+    audioToggle.textContent = audioEnabled ? "Audio: Active (≤ 680 Hz)" : "Audio: Muted (≤ 680 Hz)";
+    if (audioEnabled && !audioCtx) {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (Ctx) audioCtx = new Ctx();
+    }
+    if (audioEnabled) playChime(256);
+  });
+
+  function playChime(hz) {
+    if (!audioEnabled || !audioCtx) return;
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const now = audioCtx.currentTime;
+
+    const osc = audioCtx.createOscillator();
+    const filter = audioCtx.createBiquadFilter();
+    const gain = audioCtx.createGain();
+
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(Math.min(hz, 680), now);
+
+    filter.type = "lowpass";
+    filter.frequency.setValueAtTime(680, now);
+
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(0.08, now + 0.04);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
+
+    osc.connect(filter);
+    filter.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    osc.start(now);
+    osc.stop(now + 0.6);
+  }
+
+  const canvas = document.getElementById("mandala");
+  const ctx = canvas.getContext("2d");
+  let animState = { axis: AXES[0], peakX: 0, peakY: 0, step: 64, active: false };
+
+  function drawMandala() {
+    const w = canvas.width;
+    const h = canvas.height;
+    const cx = w >> 1;
+    const cy = h >> 1;
+    const maxR = 148;
+
+    ctx.clearRect(0, 0, w, h);
+
+    const ringRadii = new Int32Array(4); ringRadii[0]=37; ringRadii[1]=74; ringRadii[2]=111; ringRadii[3]=148;
+    const ringNames = ["Δ", "Φ", "Λ", "Ω"];
+    for (let idx = 0; idx < 4; idx++) {
+      const r = ringRadii[idx];
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.strokeStyle = idx === 3 ? "#3b4252" : "#222733";
+      ctx.lineWidth = idx === 3 ? 1.5 : 1;
+      ctx.stroke();
+
+      ctx.fillStyle = "#586069";
+      ctx.font = "11px monospace";
+      ctx.fillText(ringNames[idx], cx + 4, cy - r + 12);
+    }
+
+    for (let i = 1; i < 9; i++) {
+      const a = AXES[i];
+      const vx = ((a.ux * maxR) >> 16);
+      const vy = -((a.uy * maxR) >> 16);
+
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(cx + vx, cy + vy);
+      ctx.strokeStyle = a.id === animState.axis.id ? a.color : "#252b37";
+      ctx.lineWidth = a.id === animState.axis.id ? 2 : 1;
+      ctx.stroke();
+
+      const lx = cx + ((vx * 118) / 100);
+      const ly = cy + ((vy * 118) / 100);
+      ctx.fillStyle = a.id === animState.axis.id ? a.color : "#8b949e";
+      ctx.font = "11px monospace";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(a.short, lx, ly);
+    }
+
+    let tQ16 = 0;
+    if (animState.active) {
+      const s = animState.step;
+      tQ16 = s <= 32 ? (s << 11) : ((64 - s) << 11);
+    }
+    const curX = (Math.imul(animState.peakX, tQ16) >> 16);
+    const curY = (Math.imul(animState.peakY, tQ16) >> 16);
+
+    const bx = cx + ((curX * maxR) >> 16);
+    const by = cy - ((curY * maxR) >> 16);
+
+    if (animState.peakX !== 0 || animState.peakY !== 0) {
+      const px = cx + ((animState.peakX * maxR) >> 16);
+      const py = cy - ((animState.peakY * maxR) >> 16);
+      ctx.beginPath();
+      ctx.arc(px, py, 4, 0, Math.PI * 2);
+      ctx.strokeStyle = animState.axis.color;
+      ctx.stroke();
+    }
+
+    ctx.beginPath();
+    ctx.arc(cx, cy, 5, 0, Math.PI * 2);
+    ctx.fillStyle = "#e6e8ec";
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(bx, by, 7, 0, Math.PI * 2);
+    ctx.fillStyle = animState.axis.color;
+    ctx.fill();
+
+    if (animState.active) {
+      animState.step = (animState.step + 1) | 0;
+      if (animState.step > 64) {
+        animState.active = false;
+        animState.step = 64;
+      }
+      requestAnimationFrame(drawMandala);
+    }
+  }
+
+  const promptForm = document.getElementById("promptForm");
+  const promptInput = document.getElementById("promptInput");
+  const replyBox = document.getElementById("replyBox");
+  const xrayBox = document.getElementById("xrayBox");
+
+  function handleQuery(text) {
+    const res = routeUtterance(text);
+    replyBox.textContent = `[${res.axis.short.toUpperCase()} // ${res.ring.label}] ${res.reply}`;
+    replyBox.classList.toggle("unestablished", res.gate === "UNESTABLISHED");
+
+    xrayBox.textContent =
+      `[XRAY] axis=${res.axis.code} (${res.axis.name}) | ring=${res.ring.label} | ` +
+      `peak_q16=(${res.px}, ${res.py}) | return=(0, 0) | gate=${res.gate} | ` +
+      `tone=${res.axis.hz}Hz | fp_ops=0 | seed=${res.seedHex}`;
+
+    animState = { axis: res.axis, peakX: res.px, peakY: res.py, step: 0, active: true };
+    playChime(res.axis.hz);
+    requestAnimationFrame(drawMandala);
+  }
+
+  promptForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    handleQuery(promptInput.value);
+  });
+
+  document.querySelectorAll("[data-sample]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const sample = btn.getAttribute("data-sample");
+      promptInput.value = sample;
+      handleQuery(sample);
+    });
+  });
+
+  drawMandala();
 })();
-
-
+</script>
+</body>
+</html>
